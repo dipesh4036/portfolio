@@ -33,15 +33,13 @@ export function U({ children }: { children: React.ReactNode }) {
           d="M 1 2.5 C 20 1 40 4.5 62 2.5 S 92 3 99 2"
           initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
           whileInView={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 1 }}
-          viewport={{ once: false, amount: 0.6 }}
+          viewport={{ once: true, amount: 0.4 }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
               : {
-                  duration: 1.3,
+                  duration: 0.7,
                   ease: "easeOut",
-                  repeat: Infinity,
-                  repeatDelay: 6,
                 }
           }
         />
@@ -49,16 +47,14 @@ export function U({ children }: { children: React.ReactNode }) {
           d="M 3 4.5 C 30 3 55 5 98 4"
           initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
           whileInView={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 1 }}
-          viewport={{ once: false, amount: 0.6 }}
+          viewport={{ once: true, amount: 0.4 }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
               : {
-                  duration: 1.3,
-                  delay: 0.2,
+                  duration: 0.7,
+                  delay: 0.15,
                   ease: "easeOut",
-                  repeat: Infinity,
-                  repeatDelay: 6,
                 }
           }
         />

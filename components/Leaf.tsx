@@ -1,23 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 export function Leaf({ className }: { className?: string }) {
   const shouldReduceMotion = useReducedMotion();
+  const [hoverKey, setHoverKey] = useState(0);
 
   return (
     <motion.svg
+      key={hoverKey}
       className={className}
       viewBox="0 0 220 240"
       role="img"
       aria-label="Abstract leaf illustration"
+      onMouseEnter={() => !shouldReduceMotion && setHoverKey((k) => k + 1)}
       initial={{ y: 0 }}
       whileInView={shouldReduceMotion ? { y: 0 } : { y: [0, 5, 0] }}
-      viewport={{ once: false, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={
         shouldReduceMotion
           ? { duration: 0 }
-          : { duration: 4, ease: "easeInOut", repeat: Infinity }
+          : { duration: 3.5, ease: "easeInOut", repeat: 0 }
       }
     >
       <defs>

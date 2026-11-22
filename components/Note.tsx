@@ -10,24 +10,23 @@ export function triggerNoteReplay(n: string) {
   }
 }
 
-// Left arrow: points right toward content (arrow tip at right: x=100, y=24)
-const leftArrowPath =
-  "M 4 14 C 24 6, 42 4, 50 14 C 55 24, 45 34, 36 26 C 28 18, 40 8, 62 16 C 76 22, 88 24, 100 24 M 90 17 L 100 24 L 90 31";
-
-// Right arrow: points left toward content (arrow tip at left: x=0, y=24)
-const rightArrowPath =
-  "M 96 14 C 76 6, 58 4, 50 14 C 45 24, 55 34, 64 26 C 72 18, 60 8, 38 16 C 24 22, 12 24, 0 24 M 10 17 L 0 24 L 10 31";
+// Fixed 104x44 arrow path:
+// Starts at (8, 14), loops, and points right with tip at (104, 22)
+const arrowPath =
+  "M 8 14 C 28 6, 44 4, 52 14 C 57 24, 47 34, 38 26 C 30 18, 42 8, 64 16 C 78 21, 92 22, 104 22 M 94 15 L 104 22 L 94 29";
 
 export function Note({
   n,
   title,
   text,
   side = "left",
+  position = "center",
 }: {
   n: string;
   title: string;
   text: string;
   side?: "left" | "right";
+  position?: "center" | "top";
 }) {
   const left = side === "left";
   const shouldReduceMotion = useReducedMotion();
@@ -44,53 +43,42 @@ export function Note({
     return () => window.removeEventListener("replay-note", handleReplay);
   }, [n]);
 
-  const arrowPath = left ? leftArrowPath : rightArrowPath;
-
   return (
-    <div
+    <aside
       className={cn(
-        "relative hidden w-full select-none font-hand text-acc lg:block",
-        left ? "text-right" : "text-left"
+        "absolute hidden xl:block w-max select-none font-hand text-acc z-20",
+        left ? "right-full mr-2 text-right" : "left-full ml-2 text-left",
+        position === "center" ? "top-1/2 -translate-y-1/2" : "top-6"
       )}
       aria-hidden="true"
       onMouseEnter={() => !shouldReduceMotion && setReplayKey((k) => k + 1)}
       onFocus={() => !shouldReduceMotion && setReplayKey((k) => k + 1)}
     >
-      {/* Note text stays strictly outside the hatch */}
+      {/* 1. Text: block with max-w-[220px], wrapping allowed, text-balance, offset away from column */}
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
         whileInView={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.6 }}
+        viewport={{ once: true, amount: 0.4 }}
         transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.7, ease: "easeOut" }}
+        className="max-w-[220px] text-balance"
         style={
           left
-            ? { marginRight: "calc(var(--hatch-w) - 24px + 16px)" }
-            : { marginLeft: "calc(var(--hatch-w) - 24px + 16px)" }
+            ? { marginRight: "calc(var(--hatch-w) + 16px)" }
+            : { marginLeft: "calc(var(--hatch-w) + 16px)" }
         }
       >
         <b className="block text-[27px] leading-none">
           {n} / {title}
         </b>
-        <span className="block text-xl leading-tight whitespace-nowrap">{text}</span>
+        <span className="block text-xl leading-tight">{text}</span>
       </motion.div>
 
-      {/* Arrow crosses the hatch to reach the content column */}
-      <div
-        className={cn("relative flex", left ? "justify-end" : "justify-start")}
-        style={{
-          width: "calc(100% + 40px)",
-          ...(left ? { marginRight: "-40px" } : { marginLeft: "-40px" }),
-        }}
-      >
+      {/* 2. Arrow: directly below text, aligned to the inner edge of container */}
+      <div className={cn("mt-1 flex", left ? "justify-end" : "justify-start")}>
         <svg
           key={replayKey}
-          className="overflow-visible"
-          style={{
-            width: "calc(var(--hatch-w) + 40px)",
-            height: "44px",
-          }}
-          viewBox="0 0 100 44"
-          preserveAspectRatio="none"
+          className={cn("w-[104px] h-[44px]", !left && "scale-x-[-1]")}
+          viewBox="0 0 104 44"
           fill="none"
         >
           {/* 6px background halo stroke underneath */}
@@ -100,32 +88,28 @@ export function Note({
             strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
           />
-          {/* Animated accent stroke on top */}
+          {/* 2px animated accent stroke on top */}
           <motion.path
             d={arrowPath}
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
             initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
             whileInView={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 1 }}
-            viewport={{ once: false, amount: 0.6 }}
+            viewport={{ once: true, amount: 0.4 }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
                 : {
-                    duration: 1.3,
+                    duration: 0.9,
                     ease: "easeOut",
-                    repeat: Infinity,
-                    repeatDelay: 6,
                   }
             }
           />
         </svg>
       </div>
-    </div>
+    </aside>
   );
 }
