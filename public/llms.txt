@@ -1,0 +1,13 @@
+# Dipesh Sojitra
+
+> Software developer in Ahmedabad, India with about 1.5 years of experience building web apps with React, Next.js, Node.js and PostgreSQL. Currently at Qurious Click, a digital agency.
+
+## Site
+- [Home](https://dipeshdev.site): about, skills, projects and experience
+
+## Facts
+- Name: Dipesh Sojitra (also written Sojitra Dipesh)
+- Role: Software Developer, Ahmedabad, India
+- Education: B.Tech in Computer Science, Parul University (2021-2025)
+- GitHub: https://github.com/dipesh4036
+- LinkedIn: https://www.linkedin.com/in/dipesh-sojitra

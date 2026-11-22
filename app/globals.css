@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+:root{--bg:#fff;--fg:#222;--hd:#000;--dim:#666;--line:#ccc;--acc:#d62828;--box:#f3f3f3;--line-strong:#aaa}
+.dark{--bg:#0e0e0e;--fg:#d0d0d0;--hd:#eee;--dim:#8a8a8a;--line:#333;--acc:#ff6b6b;--box:#181818;--line-strong:#444}
+@theme inline{
+  --color-bg:var(--bg);--color-fg:var(--fg);--color-hd:var(--hd);--color-dim:var(--dim);
+  --color-line:var(--line);--color-acc:var(--acc);--color-box:var(--box);--color-line-strong:var(--line-strong);
+  --font-serif:var(--font-instrument),Georgia,serif;--font-sans:var(--font-geist),system-ui,sans-serif;
+  --font-mono:var(--font-geist-mono),ui-monospace,monospace;--font-hand:var(--font-caveat),cursive}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-sans)}
+.hatch{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 8px)}
+:root{--hatch-w:2.5rem}
+@media (min-width:1280px){:root{--hatch-w:3.5rem}}
+@media (min-width:1536px){:root{--hatch-w:6rem}}
