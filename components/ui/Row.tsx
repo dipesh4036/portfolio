@@ -5,21 +5,16 @@ export function Row({
   right,
   children,
   border = true,
-  align = "center",
-  id,
   className,
 }: {
   left?: React.ReactNode;
   right?: React.ReactNode;
   children: React.ReactNode;
   border?: boolean;
-  align?: "center" | "start";
-  id?: string;
   className?: string;
 }) {
   return (
     <div
-      id={id}
       className={cn(
         "relative w-full",
         border && "border-b border-dashed border-line",
@@ -43,9 +38,7 @@ export function Row({
         {left}
 
         {/* Content column */}
-        <div className={cn("p-5 sm:p-6", align === "start" ? "items-start" : "")}>
-          {children}
-        </div>
+        <div className="p-5 sm:p-6">{children}</div>
 
         {/* Right note: absolute child of this column wrapper */}
         {right}

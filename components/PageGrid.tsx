@@ -1,8 +1,8 @@
 export function PageGrid() {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {/* Centered column wrapper of width var(--col-w) with continuous 1px dashed vertical edge lines */}
-      <div className="relative mx-auto h-full w-full max-w-[var(--col-w)] border-x border-dashed border-line">
+      {/* Centered column wrapper of width var(--col-w) with continuous 1px dashed vertical edge lines (hidden below sm) */}
+      <div className="relative mx-auto h-full w-full max-w-[var(--col-w)] sm:border-x sm:border-dashed sm:border-line">
         {/* 12 vertical column lines across the column */}
         <div
           className="absolute inset-0"

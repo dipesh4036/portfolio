@@ -17,7 +17,6 @@ export function U({ children }: { children: React.ReactNode }) {
     <span
       className="relative inline-block text-hd"
       onMouseEnter={replay}
-      onFocus={replay}
     >
       {children}
       <svg

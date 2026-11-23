@@ -28,7 +28,18 @@ export default function Home() {
       <PageGrid />
 
       <header>
-        <Row right={<Note n="01" title="Light switch" text="Tap to flip black and white." side="right" />}>
+        <Row
+          right={
+            <Note
+              n="01"
+              title="Light switch"
+              text="Tap to flip black and white."
+              side="right"
+              textPlacement="below"
+              targetY="50%"
+            />
+          }
+        >
           <nav className="flex items-center justify-between" aria-label="Main">
             <span className="font-serif text-2xl text-hd">dipesh.</span>
             <div className="flex items-center gap-2">
@@ -45,7 +56,17 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <Row left={<Note n="02" title="Say hi" text="Name, role and where I'm based." />}>
+        <Row
+          left={
+            <Note
+              n="02"
+              title="Say hi"
+              text="Name, role and where I'm based."
+              side="left"
+              targetY="50%"
+            />
+          }
+        >
           <ReplayTarget id="02" className="flex items-center gap-5">
             <div
               className="grid h-20 w-20 flex-none place-items-center rounded-[var(--radius-avatar)] border border-dashed border-line bg-box font-serif text-3xl text-hd sm:h-24 sm:w-24"
@@ -69,10 +90,11 @@ export default function Home() {
                 n="03"
                 title="Key words"
                 text="Underlined skills, picture on the right."
-                position="top"
+                side="left"
+                targetY="40px"
+                textPlacement="above"
               />
             }
-            align="start"
           >
             <SectionLabel id="about-h">About</SectionLabel>
             <div className="flex flex-col gap-6 md:flex-row md:items-center">
@@ -98,7 +120,7 @@ export default function Home() {
             <ul className="flex flex-wrap gap-2">
               {links.map(([name, href]) => (
                 <li key={name}>
-                  <Chip href={href} variant="outline" rel="me noopener">
+                  <Chip href={href} variant="outline" rel="me">
                     {name} ↗
                   </Chip>
                 </li>

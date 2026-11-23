@@ -1,77 +1,17 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-:root {
-  color-scheme: light;
-  --bg: #fff;
-  --fg: #222;
-  --hd: #000;
-  --dim: #666;
-  --line: #ccc;
-  --line-strong: #aaa;
-  --box: #f3f3f3;
-  --acc: #d62828;
-  --col-w: 640px;
-  --hatch-w: 2.5rem;
-}
-.dark {
-  color-scheme: dark;
-  --bg: #0e0e0e;
-  --fg: #d0d0d0;
-  --hd: #eee;
-  --dim: #8a8a8a;
-  --line: #333;
-  --line-strong: #444;
-  --box: #181818;
-  --acc: #ff6b6b;
-}
-@media (min-width: 1280px) {
-  :root {
-    --hatch-w: 3.5rem;
-  }
-}
-@media (min-width: 1536px) {
-  :root {
-    --hatch-w: 6rem;
-  }
-}
-@theme inline {
-  --color-bg: var(--bg);
-  --color-fg: var(--fg);
-  --color-hd: var(--hd);
-  --color-dim: var(--dim);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-box: var(--box);
-  --color-acc: var(--acc);
-  --radius-chip: 6px;
-  --radius-card: 12px;
-  --radius-avatar: 16px;
-  --font-serif: var(--font-instrument), Georgia, serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-hand: var(--font-caveat), cursive;
-}
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-}
-.hatch {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--line) 0 1px,
-    transparent 1px 8px
-  );
-}
-:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
-p {
-  text-wrap: pretty;
-}
+:root{color-scheme:light;--bg:#fff;--fg:#222;--hd:#000;--dim:#666;--line:#ccc;--line-strong:#aaa;--box:#f3f3f3;--acc:#d62828;--col-w:640px;--hatch-w:1.5rem}
+.dark{color-scheme:dark;--bg:#0e0e0e;--fg:#d0d0d0;--hd:#eee;--dim:#8a8a8a;--line:#333;--line-strong:#444;--box:#181818;--acc:#ff6b6b}
+@media (min-width:1280px){:root{--hatch-w:2rem}}
+@media (min-width:1536px){:root{--hatch-w:2.5rem}}
+@theme inline{
+  --color-bg:var(--bg);--color-fg:var(--fg);--color-hd:var(--hd);--color-dim:var(--dim);
+  --color-line:var(--line);--color-line-strong:var(--line-strong);--color-box:var(--box);--color-acc:var(--acc);
+  --radius-chip:6px;--radius-card:12px;--radius-avatar:16px;
+  --font-serif:var(--font-instrument),Georgia,serif;--font-sans:var(--font-geist),system-ui,sans-serif;
+  --font-mono:var(--font-geist-mono),ui-monospace,monospace;--font-hand:var(--font-caveat),cursive}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-sans)}
+.hatch{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 8px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}

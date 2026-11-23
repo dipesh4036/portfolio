@@ -37,6 +37,31 @@ export function Chip({
   );
 
   if (href) {
+    const isExternal = href.startsWith("http://") || href.startsWith("https://") || href.startsWith("mailto:");
+
+    if (isExternal) {
+      const isHttp = href.startsWith("http://") || href.startsWith("https://");
+      const computedRel = rel
+        ? rel
+        : isHttp
+        ? "noopener noreferrer"
+        : undefined;
+
+      return (
+        <a
+          href={href}
+          target={target || (isHttp ? "_blank" : undefined)}
+          rel={computedRel}
+          aria-label={ariaLabel}
+          onMouseEnter={onMouseEnter}
+          onFocus={onFocus}
+          className={baseStyles}
+        >
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link
         href={href}
