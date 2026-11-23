@@ -50,6 +50,9 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable} ${hand.variable}`}>
+      <head>
+        <link rel="alternate" type="application/rss+xml" title="Dipesh Sojitra's RSS Feed" href="/feed.xml" />
+      </head>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Providers>{children}</Providers>

@@ -1,0 +1,42 @@
+---
+title: "How to learn without a syllabus"
+description: "A practical guide to self-directed engineering, building deep intuition, and staying curious."
+date: "2026-11-23"
+tags: ["learning", "engineering", "web"]
+draft: false
+---
+
+Learning to code in the modern software landscape rarely follows a predictable syllabus. When building real systems, the most important skill is navigating uncharted territory with high agency.
+
+## 1. Start with high-conviction questions
+
+Rather than passively working through multi-hour tutorials, select a problem you actually care about solving:
+
+- Why does this database index perform better on certain queries?
+- How does the Next.js App Router stream HTML chunks down to the client?
+- What does it take to make animations accessible without infinite CPU loops?
+
+When your learning is driven by genuine curiosity and immediate application, concepts stick permanently.
+
+## 2. Inspect the sources directly
+
+Modern developer tools make it easier than ever to examine how your tools work underneath:
+
+```ts
+// Example: observing event dispatch patterns
+window.addEventListener("scroll", () => {
+  console.log("Scrolled window offset:", window.scrollY);
+}, { passive: true });
+```
+
+Digging through open-source repositories and standards specifications provides clarity that third-party summaries rarely capture.
+
+## 3. Build, break, and refine
+
+The ultimate validator of knowledge is production software:
+
+- Write small prototypes to isolate edge cases.
+- Measure performance and accessibility systematically.
+- Write documentation that explains your design decisions clearly.
+
+The best engineers are self-taught problem solvers who continuously refine their craft.

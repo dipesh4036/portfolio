@@ -63,8 +63,8 @@ if [ -n "$COL_MATCHES" ]; then
   FAILED=1
 fi
 
-# 10. Check for ad-hoc radius classes in components and app/page.tsx
-RAD_MATCHES=$(grep -rnE "rounded-(md|lg|xl|2xl)" components app/page.tsx || true)
+# 10. Check for ad-hoc radius classes in components and app/(site)/page.tsx
+RAD_MATCHES=$(grep -rnE "rounded-(md|lg|xl|2xl)" components app/\(site\)/page.tsx || true)
 if [ -n "$RAD_MATCHES" ]; then
   echo "❌ Error: Found ad-hoc radius classes (use radius tokens):"
   echo "$RAD_MATCHES"
@@ -77,16 +77,16 @@ if grep -rn "<aside" components/Note.tsx; then
   FAILED=1
 fi
 
-# 12. Check for h2 in app/page.tsx
-H2_COUNT=$(grep -c "SectionLabel" app/page.tsx || true)
-if [ "$H2_COUNT" -eq 0 ]; then
-  echo "❌ Error: No SectionLabel (h2) found in app/page.tsx."
+# 12. Check for h2 in app/(site)/page.tsx
+H2_COUNT=$(grep -c "SectionLabel" app/\(site\)/page.tsx || true)
+if [ -z "$H2_COUNT" ] || [ "$H2_COUNT" -eq 0 ]; then
+  echo "❌ Error: No SectionLabel (h2) found in app/(site)/page.tsx."
   FAILED=1
 fi
 
 # 13. Check for raw #hex color in components/page outside allowed illustration files
 # Allowed files: Leaf.tsx, Banner.tsx, Mascot.tsx, ProjectPreview.tsx, GithubGraph.tsx, Vinyl.tsx
-HEX_MATCHES=$(grep -rnE "#[0-9a-fA-F]{3,8}" components app/page.tsx \
+HEX_MATCHES=$(grep -rnE "#[0-9a-fA-F]{3,8}" components app/\(site\)/page.tsx \
   | grep -v "components/Leaf.tsx" \
   | grep -v "components/Banner.tsx" \
   | grep -v "components/Mascot.tsx" \
