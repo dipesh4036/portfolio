@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Tooltip } from "@base-ui/react/tooltip";
-import { Shuffle, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeftRight, Volume2, VolumeX } from "lucide-react";
 import { useUISound } from "@/components/sound/sound-provider";
 import { cn } from "@/lib/utils";
 
@@ -70,7 +70,7 @@ export function BannerControls({
             aria-pressed={avatarMode === "badge"}
             className={iconButtonClass}
           >
-            <Shuffle className="size-4" aria-hidden="true" />
+            <ArrowLeftRight className="size-4" aria-hidden="true" />
           </button>
         </ControlTooltip>
 

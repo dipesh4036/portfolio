@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MapPin } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { GridBorder } from "@/components/layout/grid-border";
 import { InteractiveMascot } from "@/components/hero/interactive-mascot";
@@ -9,6 +10,7 @@ import {
   BannerControls,
   type AvatarMode,
 } from "@/components/hero/banner-controls";
+import { InsightsDialog } from "@/components/hero/insights-dialog";
 import { cn } from "@/lib/utils";
 
 export function ProfileSection() {
@@ -24,7 +26,7 @@ export function ProfileSection() {
       className="w-full border-b-[length:var(--border-width)] border-dashed border-border"
     >
       <Container className="p-0 md:p-0">
-        <GridBorder className="flex flex-wrap items-center justify-between gap-4 p-[var(--padding-desktop)]">
+        <GridBorder className="flex flex-wrap items-stretch justify-between gap-4 p-[var(--padding-desktop)]">
           <div className="flex min-w-0 items-center gap-4 sm:gap-5">
             <div className="relative size-[112px] shrink-0">
               <div
@@ -59,16 +61,20 @@ export function ProfileSection() {
               <p className="font-sans text-[16px] font-semibold leading-snug text-foreground">
                 Software Engineer
               </p>
-              <p className="font-sans text-[12px] font-normal leading-normal text-muted-foreground">
-                Ahmedabad, India
+              <p className="mt-0.5 flex items-center gap-1 font-sans text-[12px] font-normal leading-normal text-muted-foreground">
+                <MapPin className="size-3 shrink-0" aria-hidden="true" />
+                <span>Ahmedabad, India</span>
               </p>
             </div>
           </div>
 
-          <BannerControls
-            avatarMode={avatarMode}
-            onToggleAvatar={handleToggleAvatar}
-          />
+          <div className="flex flex-col items-end justify-between gap-3 self-stretch">
+            <BannerControls
+              avatarMode={avatarMode}
+              onToggleAvatar={handleToggleAvatar}
+            />
+            <InsightsDialog />
+          </div>
         </GridBorder>
       </Container>
     </section>

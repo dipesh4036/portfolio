@@ -8,6 +8,7 @@ interface SoundContextValue {
   setMuted: (muted: boolean) => void;
   toggleMute: () => void;
   playClick: () => void;
+  playThemeSwitch: () => void;
 }
 
 const SoundContext = React.createContext<SoundContextValue | undefined>(
@@ -53,6 +54,12 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     soundEnabled: !isMuted,
   });
 
+  const [playTheme] = useSound("/sounds/theme-switch.mp3", {
+    volume: 0.2,
+    interrupt: true,
+    soundEnabled: !isMuted,
+  });
+
   React.useEffect(() => {
     const markInteracted = () => {
       hasInteractedRef.current = true;
@@ -90,9 +97,19 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     }
   }, [play]);
 
+  const playThemeSwitch = React.useCallback(() => {
+    hasInteractedRef.current = true;
+    if (getMuteSnapshot() || !hasInteractedRef.current) return;
+    try {
+      playTheme();
+    } catch {
+      // Ignore playback errors if audio file is unavailable or blocked
+    }
+  }, [playTheme]);
+
   const value = React.useMemo(
-    () => ({ isMuted, setMuted, toggleMute, playClick }),
-    [isMuted, setMuted, toggleMute, playClick]
+    () => ({ isMuted, setMuted, toggleMute, playClick, playThemeSwitch }),
+    [isMuted, setMuted, toggleMute, playClick, playThemeSwitch]
   );
 
   return (

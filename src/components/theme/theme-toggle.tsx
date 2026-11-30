@@ -4,6 +4,7 @@ import * as React from "react";
 import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useUISound } from "@/components/sound/sound-provider";
 import { useTheme } from "@/components/theme/theme-provider";
 import { cn } from "@/lib/utils";
 
@@ -13,11 +14,14 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { toggleTheme } = useTheme();
+  const { playThemeSwitch } = useUISound();
   const buttonRef = React.useRef<HTMLButtonElement>(null);
 
   const handleToggle = async (
     event: React.MouseEvent<HTMLButtonElement>
   ) => {
+    playThemeSwitch();
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;

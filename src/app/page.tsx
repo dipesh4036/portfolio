@@ -1,16 +1,40 @@
-import { Container } from "@/components/layout/container";
-import { GridBorder } from "@/components/layout/grid-border";
+import { Suspense } from "react";
+import { SectionSpacer } from "@/components/layout/section-spacer";
 import { HeroBanner } from "@/components/hero/hero-banner";
 import { ProfileSection } from "@/components/hero/profile-section";
+import { AboutSection } from "@/components/sections/about-section";
+import { VinylPlayer } from "@/components/sections/vinyl-player";
+import { TechStack } from "@/components/sections/tech-stack";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import {
+  GitHubActivity,
+  GitHubActivitySkeleton,
+} from "@/components/sections/github-activity";
+import { ScrolledTooFar } from "@/components/sections/scrolled-too-far";
+import { QuoteSection } from "@/components/sections/quote-section";
 
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <HeroBanner />
       <ProfileSection />
-      <Container className="flex flex-1 flex-col p-0 md:p-0">
-        <GridBorder className="flex-1 px-[var(--padding-mobile)] md:px-[var(--padding-desktop)]" />
-      </Container>
+      <SectionSpacer />
+      <AboutSection />
+      <SectionSpacer />
+      <VinylPlayer />
+      <SectionSpacer />
+      <TechStack />
+      <SectionSpacer />
+      <ProjectsSection />
+      <SectionSpacer />
+      <Suspense fallback={<GitHubActivitySkeleton />}>
+        <GitHubActivity />
+      </Suspense>
+      <SectionSpacer />
+      <ScrolledTooFar />
+      <SectionSpacer size="sm" />
+      <QuoteSection />
+      <SectionSpacer size="sm" />
     </div>
   );
 }

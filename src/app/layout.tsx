@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { SoundProvider } from "@/components/sound/sound-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -53,8 +55,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SoundProvider>
             <Navbar />
             <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
           </SoundProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

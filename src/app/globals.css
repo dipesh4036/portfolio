@@ -39,12 +39,18 @@
   --navbar-height: 56px;
   --padding-desktop: 24px;
   --padding-mobile: 16px;
+  --section-gap-desktop: 24px;
+  --section-gap-mobile: 16px;
+  --heading-content-gap: 24px;
+  --contact-padding-y: 40px;
+  --quote-padding-y: 48px;
+  --footer-padding-y: 24px;
   --border-width: 1px;
   --hatch-spacing: 6px;
   --hatch-angle: 135deg;
 
   /* Light Theme Palette */
-  --background: #ffffff;
+  --background: #F9F9F9;
   --foreground: #000000;
   --card: #ffffff;
   --card-foreground: #000000;
@@ -116,4 +122,13 @@
 
 ::view-transition-new(root) {
   z-index: 9999;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
