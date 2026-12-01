@@ -26,7 +26,6 @@ export function InsightsDialog() {
           views: null,
           visitors: null,
           popularPages: [],
-          message: "Failed to load insights.",
         });
       })
       .finally(() => {
@@ -61,7 +60,7 @@ export function InsightsDialog() {
               <div className="space-y-2 py-4 font-mono text-[12px] text-muted-foreground">
                 Loading insights...
               </div>
-            ) : data?.configured ? (
+            ) : (
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="border border-border p-3">
@@ -69,7 +68,9 @@ export function InsightsDialog() {
                       Total Views
                     </div>
                     <div className="mt-1 font-serif text-[26px] leading-none">
-                      {data.views !== null ? data.views.toLocaleString() : "—"}
+                      {data?.views !== null && data?.views !== undefined
+                        ? data.views.toLocaleString()
+                        : "—"}
                     </div>
                   </div>
                   <div className="border border-border p-3">
@@ -77,14 +78,14 @@ export function InsightsDialog() {
                       Visitors
                     </div>
                     <div className="mt-1 font-serif text-[26px] leading-none">
-                      {data.visitors !== null
+                      {data?.visitors !== null && data?.visitors !== undefined
                         ? data.visitors.toLocaleString()
                         : "—"}
                     </div>
                   </div>
                 </div>
 
-                {data.popularPages.length > 0 && (
+                {data && data.popularPages.length > 0 && (
                   <div className="flex flex-col gap-2">
                     <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                       Popular Pages
@@ -104,13 +105,6 @@ export function InsightsDialog() {
                     </ul>
                   </div>
                 )}
-              </div>
-            ) : (
-              <div className="py-2">
-                <p className="font-sans text-[13px] leading-relaxed text-muted-foreground">
-                  {data?.message ??
-                    "Analytics are not configured yet. Connect an analytics provider to view real-time metrics."}
-                </p>
               </div>
             )}
           </div>
