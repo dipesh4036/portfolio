@@ -109,6 +109,35 @@
   }
 }
 
+html.has-custom-cursor,
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"],
+html.has-custom-cursor [role="tab"] {
+  cursor: none;
+}
+
+html.has-custom-cursor input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+html.has-custom-cursor textarea,
+html.has-custom-cursor select,
+html.has-custom-cursor [contenteditable="true"],
+html.has-custom-cursor [data-cursor="native"] {
+  cursor: auto;
+}
+
+/* Shiki dual-theme syntax highlighting */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
 /* View Transition API: Circular Reveal for Theme Toggle */
 ::view-transition-old(root),
 ::view-transition-new(root) {

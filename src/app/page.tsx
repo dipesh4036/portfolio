@@ -7,6 +7,7 @@ import { SocialLinks } from "@/components/sections/social-links";
 import { VinylPlayer } from "@/components/sections/vinyl-player";
 import { TechStack } from "@/components/sections/tech-stack";
 import { ProjectsSection } from "@/components/sections/projects-section";
+import { LatestWriting } from "@/components/sections/latest-writing";
 import {
   GitHubActivity,
   GitHubActivitySkeleton,
@@ -30,6 +31,7 @@ export default function Home() {
       <SectionSpacer />
       <ProjectsSection />
       <SectionSpacer />
+      <LatestWriting />
       <Suspense fallback={<GitHubActivitySkeleton />}>
         <GitHubActivity />
       </Suspense>

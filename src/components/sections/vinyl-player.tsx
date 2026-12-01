@@ -299,6 +299,7 @@ export function VinylPlayer() {
                   value={currentTime}
                   onChange={handleSeek}
                   disabled={duration <= 0}
+                  data-cursor="drag"
                   aria-label="Seek audio progress"
                   className="absolute inset-0 h-4 -translate-y-1.5 w-full cursor-pointer opacity-0 disabled:cursor-default"
                 />

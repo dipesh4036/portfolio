@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { TargetCursor } from "@/components/cursor/target-cursor";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { SoundProvider } from "@/components/sound/sound-provider";
@@ -123,7 +125,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>
           <SoundProvider>
-            <Navbar />
+            <TargetCursor />
+            <Suspense
+              fallback={
+                <div className="h-[var(--navbar-height)] w-full border-b-[length:var(--border-width)] border-dashed border-border" />
+              }
+            >
+              <Navbar />
+            </Suspense>
             <main className="flex flex-1 flex-col">{children}</main>
             <Footer />
           </SoundProvider>

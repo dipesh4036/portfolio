@@ -1,0 +1,110 @@
+---
+title: "How I Built My Interactive Developer Portfolio"
+description: "Notes on designing and engineering a monochromatic editorial portfolio with Next.js App Router, custom interactions, and live data."
+slug: "how-i-built-my-interactive-developer-portfolio"
+publishedAt: "2026-12-01"
+updatedAt: "2026-12-01"
+category: "Design Engineering"
+tags:
+  - nextjs
+  - design-systems
+  - typescript
+  - tailwind
+published: false
+---
+
+I wanted a portfolio that felt calm, personal, and tactile without relying on heavy gradients, floating cards, or noisy animations. Instead of starting with templates, I built a small editorial grid system from scratch and layered interactive details on top of it.
+
+## Design Inspiration
+
+Most developer portfolios either look like generic SaaS landing pages or pack too many competing visual effects onto one screen. I wanted something closer to a printed notebook: monochromatic surfaces, clear typography, and visible structural lines that hold everything together.
+
+For typography, I paired **Instrument Serif** for headings with **Inter** for UI and body text, loaded via `next/font/google` and exposed as CSS variables in `globals.css`.
+
+## The Editorial Grid System
+
+Every section on the site aligns to a single `768px` (`48rem`) centered container:
+
+- `Container` constrains content to `var(--container-width)` with token-based horizontal padding.
+- `GridBorder` draws `1px` dashed vertical borders along both sides of the container.
+- `SectionHeading` wraps the container in `HatchedPattern`, using a CSS `repeating-linear-gradient` at `135deg` with `6px` spacing so diagonal hatching appears outside the `768px` boundaries.
+- `SectionSpacer` preserves the vertical dashed borders across `16px` and `24px` gaps between sections.
+
+Using `overflow-x: clip` instead of `overflow-x: hidden` on `html` and `body` keeps `position: sticky` working on the `56px` navbar while preventing horizontal overflow on mobile.
+
+## Circular Reveal Theme Transition
+
+The theme toggle uses the browser **View Transition API** to expand the new theme from the exact center of the clicked button:
+
+```ts
+const rect = button.getBoundingClientRect();
+const x = rect.left + rect.width / 2;
+const y = rect.top + rect.height / 2;
+const maxRadius = Math.hypot(
+  Math.max(x, window.innerWidth - x),
+  Math.max(y, window.innerHeight - y)
+);
+
+const transition = document.startViewTransition(() => {
+  flushSync(() => {
+    toggleTheme();
+  });
+});
+
+await transition.ready;
+
+document.documentElement.animate(
+  {
+    clipPath: [
+      `circle(0px at ${x}px ${y}px)`,
+      `circle(${maxRadius}px at ${x}px ${y}px)`,
+    ],
+  },
+  {
+    duration: 750,
+    easing: "ease-in-out",
+    pseudoElement: "::view-transition-new(root)",
+  }
+);
+```
+
+When `prefers-reduced-motion: reduce` is enabled or `document.startViewTransition` is unavailable, it falls back to an immediate theme switch. A small inline script in `<head>` reads `localStorage` before first paint to prevent theme flashing on load.
+
+## Interactive Mascot & UI Sound
+
+In the profile section, I integrated `page-mascot` with local `.webp` sprite sheets so the character tracks the reader's pointer and reacts when clicked. Next to it, an avatar-switch button crossfades (`300ms ease-in-out`) to a CSS-based `"build. break. repeat."` typography badge.
+
+UI feedback sounds (`/sounds/ui-click.mp3` and `/sounds/theme-switch.mp3`) are managed through a shared `SoundProvider` powered by `use-sound` at `0.2` volume with `interrupt: true` and `localStorage` mute persistence.
+
+## Vinyl Music Player
+
+Below the social links sits a `112 × 112px` vinyl music player backed by a native `HTMLAudioElement` at `0.5` volume. It plays three local MP3 tracks (`Ethereal Dream - Abstract Chill`, `Lofi Sea`, and `Night Coffee Shop`) independently of the UI sound system.
+
+Syncing `animationPlayState` (`"running"` vs `"paused"`) instead of toggling the CSS animation class lets the record pause and resume from its exact angle while the SVG tonearm rotates smoothly between resting and playing positions.
+
+## GitHub Contribution Calendar
+
+Rather than embedding a static image, the GitHub Activity section fetches the last 12 months of activity server-side from the GitHub GraphQL API using Next.js 16 `"use cache"` with `cacheLife("hours")`.
+
+- Each day renders as an `11px` circular cell across five blue intensity levels.
+- Active days show their contribution count inside the circle at `7px`.
+- Days where a repository was created display a clickable `💥` marker linking directly to that repository.
+
+## Challenges & Lessons Learned
+
+Building this taught me a few practical lessons:
+
+1. **Redirect loops happen fast on custom domains:** Putting a `www` → apex redirect in `vercel.json` while Vercel's domain dashboard still redirected apex → `www` caused `ERR_TOO_MANY_REDIRECTS` until the conflicting rule was removed.
+2. **React 19 and Next.js 16 are stricter by design:** ESLint's `react-hooks/set-state-in-effect` and Next.js 16 `cacheComponents` caught synchronous `setState` in effects and uncached `new Date()` calls during prerendering early, pushing me toward `useSyncExternalStore` and cleaner server/client boundaries.
+3. **Resend sandbox domains land in spam:** Using `onboarding@resend.dev` proves end-to-end delivery, but verifying a custom domain is essential for primary inbox placement.
+
+## Stack Overview
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| Language | TypeScript & React 19 |
+| Styling | Tailwind CSS v4 & Base UI |
+| Content | Local MDX (`next-mdx-remote`) & Shiki |
+| Email | Resend & Zod |
+| Analytics | Vercel Web Analytics |

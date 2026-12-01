@@ -38,6 +38,7 @@ export function ProjectsSection({
                 {projects.map((project) => (
                   <article
                     key={project.id}
+                    data-cursor="view"
                     className="flex flex-col justify-between gap-3 rounded-[6px] border border-border p-4"
                   >
                     <div className="flex flex-col gap-1.5">
