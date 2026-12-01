@@ -7,8 +7,11 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { ContactForm } from "@/components/sections/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact — Dipesh Sojitra",
+  title: "Contact",
   description: "Get in touch with Dipesh Sojitra.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

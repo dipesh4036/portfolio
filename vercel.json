@@ -1,4 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.dipeshdev.site"
+        }
+      ],
+      "destination": "https://dipeshdev.site/:path*",
+      "permanent": true
+    }
+  ]
 }

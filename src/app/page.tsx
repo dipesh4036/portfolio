@@ -3,6 +3,7 @@ import { SectionSpacer } from "@/components/layout/section-spacer";
 import { HeroBanner } from "@/components/hero/hero-banner";
 import { ProfileSection } from "@/components/hero/profile-section";
 import { AboutSection } from "@/components/sections/about-section";
+import { SocialLinks } from "@/components/sections/social-links";
 import { VinylPlayer } from "@/components/sections/vinyl-player";
 import { TechStack } from "@/components/sections/tech-stack";
 import { ProjectsSection } from "@/components/sections/projects-section";
@@ -20,6 +21,8 @@ export default function Home() {
       <ProfileSection />
       <SectionSpacer />
       <AboutSection />
+      <SectionSpacer />
+      <SocialLinks />
       <SectionSpacer />
       <VinylPlayer />
       <SectionSpacer />

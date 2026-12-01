@@ -31,6 +31,7 @@ export function HeroBanner() {
             <video
               ref={videoRef}
               src="/videos/ocean.mp4"
+              poster="/videos/ocean-poster.jpg"
               autoPlay
               loop
               muted

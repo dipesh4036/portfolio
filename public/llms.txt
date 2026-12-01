@@ -1,0 +1,21 @@
+# Dipesh Sojitra
+
+> Software Engineer based in Ahmedabad, India — exploring design engineering, AI, and creative development.
+
+## Canonical Site
+- Homepage: https://dipeshdev.site/
+- Contact: https://dipeshdev.site/contact
+
+## Core Stack
+- Languages: TypeScript, JavaScript, Python
+- Frontend: React, Next.js, Tailwind CSS, Shadcn UI
+- Backend: Node.js, Express.js, Flask, FastAPI, REST APIs, JWT
+- Databases: PostgreSQL, MongoDB, Prisma, MySQL, Supabase
+- AI / ML: LangChain, LangGraph, RAG
+- DevOps: Docker, Vercel, AWS, DigitalOcean
+
+## Profiles
+- GitHub: https://github.com/dipesh4036
+- X: https://x.com/sojitra_di97768
+- LinkedIn: https://www.linkedin.com/in/dipesh-sojitra/
+- Email: mailto:dipeshpatel4036@gmail.com

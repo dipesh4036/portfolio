@@ -19,9 +19,73 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
+const SITE_URL = "https://dipeshdev.site";
+const SITE_TITLE = "Dipesh Sojitra — Software Engineer";
+const SITE_DESCRIPTION =
+  "Software engineer exploring design engineering, AI, and creative development.";
+
 export const metadata: Metadata = {
-  title: "Dipesh — Portfolio",
-  description: "Minimalist editorial portfolio.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s — Dipesh Sojitra",
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Dipesh Sojitra",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    creator: "@sojitra_di97768",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const structuredDataJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Dipesh Sojitra",
+      jobTitle: "Software Engineer",
+      url: SITE_URL,
+      email: "mailto:dipeshpatel4036@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Ahmedabad",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://github.com/dipesh4036",
+        "https://x.com/sojitra_di97768",
+        "https://www.linkedin.com/in/dipesh-sojitra/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Dipesh Sojitra",
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      publisher: {
+        "@id": `${SITE_URL}/#person`,
+      },
+    },
+  ],
 };
 
 const themeInitScript = `
@@ -49,6 +113,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredDataJsonLd),
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>
