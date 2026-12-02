@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
-import { TargetCursor } from "@/components/cursor/target-cursor";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { SoundProvider } from "@/components/sound/sound-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import "./globals.css";
@@ -63,6 +64,7 @@ const structuredDataJsonLd = {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: "Dipesh Sojitra",
+      alternateName: ["Dipesh", "Dipesh Developer"],
       jobTitle: "Software Engineer",
       url: SITE_URL,
       email: "mailto:dipeshpatel4036@gmail.com",
@@ -71,6 +73,15 @@ const structuredDataJsonLd = {
         addressLocality: "Ahmedabad",
         addressCountry: "IN",
       },
+      knowsAbout: [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Node.js",
+        "Python",
+        "Design Engineering",
+        "Artificial Intelligence",
+      ],
       sameAs: [
         "https://github.com/dipesh4036",
         "https://x.com/sojitra_di97768",
@@ -80,7 +91,8 @@ const structuredDataJsonLd = {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "Dipesh Sojitra",
+      name: "Dipesh Sojitra — Software Engineer",
+      alternateName: "Dipesh Sojitra Portfolio",
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       publisher: {
@@ -125,7 +137,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>
           <SoundProvider>
-            <TargetCursor />
+            <SmoothScroll />
             <Suspense
               fallback={
                 <div className="h-[var(--navbar-height)] w-full border-b-[length:var(--border-width)] border-dashed border-border" />
@@ -138,6 +150,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </SoundProvider>
         </ThemeProvider>
         <Analytics />
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={
+            process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ??
+            "d2490055-28ad-4aac-b8d2-c1fd091362c2"
+          }
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -1,40 +1,87 @@
 ---
 title: "How I Built My Interactive Developer Portfolio"
-description: "Notes on designing and engineering a monochromatic editorial portfolio with Next.js App Router, custom interactions, and live data."
+description: "How I designed and built a calm, editorial developer portfolio with Next.js App Router, custom interactions, and live GitHub data."
 slug: "how-i-built-my-interactive-developer-portfolio"
-publishedAt: "2026-12-01"
-updatedAt: "2026-12-01"
-category: "Design Engineering"
+publishedAt: "2026-12-02"
+updatedAt: "2026-12-02"
+category: "Development"
 tags:
-  - nextjs
-  - design-systems
-  - typescript
-  - tailwind
-published: false
+  - Next.js
+  - Design Engineering
+  - UI/UX
+  - Creative Development
+published: true
 ---
 
-I wanted a portfolio that felt calm, personal, and tactile without relying on heavy gradients, floating cards, or noisy animations. Instead of starting with templates, I built a small editorial grid system from scratch and layered interactive details on top of it.
+## Why I Wanted to Build a Personal Portfolio
 
-## Design Inspiration
+I wanted a personal corner on the internet that actually felt like mine. Most templates look clean at first glance, but they rarely show how you think about details, spacing, or interaction design. Instead of rushing to fill a page with fake case studies or flashy gradients, I decided to build my portfolio step by step from a blank Next.js App Router project.
 
-Most developer portfolios either look like generic SaaS landing pages or pack too many competing visual effects onto one screen. I wanted something closer to a printed notebook: monochromatic surfaces, clear typography, and visible structural lines that hold everything together.
+My goal was simple: keep the layout quiet and readable, and put the personality into small, thoughtful interactions that reward curiosity.
 
-For typography, I paired **Instrument Serif** for headings with **Inter** for UI and body text, loaded via `next/font/google` and exposed as CSS variables in `globals.css`.
+## Finding Design Inspiration
 
-## The Editorial Grid System
+Before writing any components, I spent time looking at editorial layouts, printed notebooks, and developer sites that rely on strong typography instead of heavy decoration. What stood out to me was how much structure a single visible grid can give a page.
 
-Every section on the site aligns to a single `768px` (`48rem`) centered container:
+When every section shares the exact same horizontal boundaries and dashed dividers, you do not need drop shadows, glassmorphism, or bright accent cards to separate content. So I picked a monochromatic palette (`#F9F9F9` and `#000000` in light mode, `#0A0A0A` and `#FAFAFA` in dark mode) and paired two Google Fonts loaded through `next/font/google`:
 
-- `Container` constrains content to `var(--container-width)` with token-based horizontal padding.
-- `GridBorder` draws `1px` dashed vertical borders along both sides of the container.
-- `SectionHeading` wraps the container in `HatchedPattern`, using a CSS `repeating-linear-gradient` at `135deg` with `6px` spacing so diagonal hatching appears outside the `768px` boundaries.
-- `SectionSpacer` preserves the vertical dashed borders across `16px` and `24px` gaps between sections.
+- **Instrument Serif** (`400`) for headings, my name, and section titles.
+- **Inter** (`400`, `500`, `600`) for body text, navigation, and UI controls.
 
-Using `overflow-x: clip` instead of `overflow-x: hidden` on `html` and `body` keeps `position: sticky` working on the `56px` navbar while preventing horizontal overflow on mobile.
+## Creating a Reusable Editorial Grid Design System
 
-## Circular Reveal Theme Transition
+To avoid repeating layout classes across sections, I started by defining every spacing and color token once in `globals.css`. The entire site aligns to a centered `768px` (`--container-width: 48rem`) column.
 
-The theme toggle uses the browser **View Transition API** to expand the new theme from the exact center of the clicked button:
+Around that column, I built four small layout primitives:
+
+- `Container` caps the width at `768px` and applies consistent horizontal padding.
+- `GridBorder` draws `1px` dashed vertical borders along both edges of the container.
+- `HatchedPattern` renders diagonal `135deg` lines spaced `6px` apart using a CSS `repeating-linear-gradient`.
+- `SectionHeading` places a `Container` with a solid `bg-background` inside `HatchedPattern`, so the diagonal hatching only appears outside the `768px` column on wider screens.
+
+```tsx
+export function SectionHeading({
+  title,
+  id,
+  rightContent,
+  className,
+  ...props
+}: SectionHeadingProps) {
+  return (
+    <div
+      className={cn(
+        "-mt-[var(--border-width)] w-full border-y-[length:var(--border-width)] border-dashed border-border",
+        className
+      )}
+      {...props}
+    >
+      <HatchedPattern className="w-full">
+        <Container className="p-0 md:p-0">
+          <GridBorder className="flex h-[56px] items-center justify-between gap-4 bg-background px-[var(--padding-desktop)]">
+            <h2
+              id={id}
+              className="font-serif text-[26px] font-normal leading-[32px] text-foreground"
+            >
+              {title}
+            </h2>
+            {rightContent}
+          </GridBorder>
+        </Container>
+      </HatchedPattern>
+    </div>
+  );
+}
+```
+
+I also added a `SectionSpacer` component with `16px` and `24px` heights so the vertical dashed borders continue cleanly through the breathing room between sections. One small detail that mattered a lot: using `overflow-x: clip` instead of `overflow-x: hidden` on `html` and `body` prevents horizontal scrollbars on mobile without breaking `position: sticky` on the navbar.
+
+## Building Interactive Features
+
+Once the grid felt solid, I added a few quiet interactions that make the page fun to explore without getting in the way of reading.
+
+### Circular Reveal Theme Transition
+
+A regular instant dark-mode toggle works, but expanding the new theme from the exact center of the toggle button makes switching modes feel physical. I implemented this with the browser View Transition API and `flushSync` from `react-dom`:
 
 ```ts
 const rect = button.getBoundingClientRect();
@@ -68,43 +115,54 @@ document.documentElement.animate(
 );
 ```
 
-When `prefers-reduced-motion: reduce` is enabled or `document.startViewTransition` is unavailable, it falls back to an immediate theme switch. A small inline script in `<head>` reads `localStorage` before first paint to prevent theme flashing on load.
+If a visitor has `prefers-reduced-motion: reduce` enabled or uses a browser without View Transition support, it falls back to a direct class toggle. I also put a tiny inline script in `<head>` to apply the saved theme from `localStorage` before first paint so there is no white flash on reload.
 
-## Interactive Mascot & UI Sound
+### Interactive Mascot
 
-In the profile section, I integrated `page-mascot` with local `.webp` sprite sheets so the character tracks the reader's pointer and reacts when clicked. Next to it, an avatar-switch button crossfades (`300ms ease-in-out`) to a CSS-based `"build. break. repeat."` typography badge.
+In the profile section, I used the `page-mascot` package with two `.webp` sprite sheets (`cap-directions.webp` and `cap-reactions.webp`). On desktop, the mascot follows your cursor around the page and reacts when clicked. Next to it, an avatar-switch button crossfades (`300ms ease-in-out`) to a lime-green `#DAFA55` CSS badge reading `"build. break. repeat."`.
 
-UI feedback sounds (`/sounds/ui-click.mp3` and `/sounds/theme-switch.mp3`) are managed through a shared `SoundProvider` powered by `use-sound` at `0.2` volume with `interrupt: true` and `localStorage` mute persistence.
+Clicking the avatar switch or theme toggle also plays short UI sounds (`/sounds/ui-click.mp3` and `/sounds/theme-switch.mp3`) through a shared `SoundProvider` built on `use-sound` at `0.2` volume, with `localStorage` mute persistence.
 
-## Vinyl Music Player
+### Vinyl Music Player
 
-Below the social links sits a `112 × 112px` vinyl music player backed by a native `HTMLAudioElement` at `0.5` volume. It plays three local MP3 tracks (`Ethereal Dream - Abstract Chill`, `Lofi Sea`, and `Night Coffee Shop`) independently of the UI sound system.
+Below my social links, I built a `112 × 112px` vinyl music player backed by a native `HTMLAudioElement` at `0.5` default volume. It plays three local MP3 tracks (`Ethereal Dream - Abstract Chill`, `Lofi Sea`, and `Night Coffee Shop`), auto-advances when a track ends, and loops through the playlist without touching the UI click sound system.
 
-Syncing `animationPlayState` (`"running"` vs `"paused"`) instead of toggling the CSS animation class lets the record pause and resume from its exact angle while the SVG tonearm rotates smoothly between resting and playing positions.
+Instead of toggling the CSS spin animation class on and off—which would snap the record back to `0deg` every time you pause—I keep the keyframe animation mounted and toggle `animationPlayState` between `"running"` and `"paused"`. An SVG tonearm rotates smoothly between its resting angle and the vinyl grooves when playback starts.
 
-## GitHub Contribution Calendar
+### Custom Cursor
 
-Rather than embedding a static image, the GitHub Activity section fetches the last 12 months of activity server-side from the GitHub GraphQL API using Next.js 16 `"use cache"` with `cacheLife("hours")`.
+For desktop mouse users, I built a `TargetCursor` component using four `7px` corner brackets and a `4px` center dot driven by `requestAnimationFrame`. When idle, it stays still instead of spinning. When you hover over a link, button, or interactive control, the four corners smoothly interpolate to lock onto that element's `getBoundingClientRect()`.
 
-- Each day renders as an `11px` circular cell across five blue intensity levels.
-- Active days show their contribution count inside the circle at `7px`.
-- Days where a repository was created display a clickable `💥` marker linking directly to that repository.
+When you hover over selectable text, the center dot turns into an `18px` I-beam, and dragging to highlight text triggers a subtle scale animation paired with a `#DAFA55` lime-green selection highlight. On touch devices, `prefers-reduced-motion`, right-click context menus, and form inputs, the custom cursor steps out of the way so native behavior stays untouched.
 
-## Challenges & Lessons Learned
+### GitHub Contribution Calendar
 
-Building this taught me a few practical lessons:
+Rather than embedding a third-party image widget, I wrote a server-side GraphQL query in `src/lib/github.ts` using Next.js 16 `"use cache"` with `cacheLife("hours")` to cache my last 12 months of GitHub activity for one hour.
 
-1. **Redirect loops happen fast on custom domains:** Putting a `www` → apex redirect in `vercel.json` while Vercel's domain dashboard still redirected apex → `www` caused `ERR_TOO_MANY_REDIRECTS` until the conflicting rule was removed.
-2. **React 19 and Next.js 16 are stricter by design:** ESLint's `react-hooks/set-state-in-effect` and Next.js 16 `cacheComponents` caught synchronous `setState` in effects and uncached `new Date()` calls during prerendering early, pushing me toward `useSyncExternalStore` and cleaner server/client boundaries.
-3. **Resend sandbox domains land in spam:** Using `onboarding@resend.dev` proves end-to-end delivery, but verifying a custom domain is essential for primary inbox placement.
+Each day renders as an `11px` circular cell across five blue intensity levels, showing the daily contribution count at `7px` inside active circles. Days where I created a new repository render a clickable `💥` marker that opens the repository directly, and hovering any circle shows a tooltip with the date, commits, and other contributions.
 
-## Stack Overview
+## Making the Website Responsive and Accessible
 
-| Layer | Choice |
-|---|---|
-| Framework | Next.js 16 (App Router, Turbopack) |
-| Language | TypeScript & React 19 |
-| Styling | Tailwind CSS v4 & Base UI |
-| Content | Local MDX (`next-mdx-remote`) & Shiki |
-| Email | Resend & Zod |
-| Analytics | Vercel Web Analytics |
+Because the layout is centered around a `768px` column, mobile responsiveness mostly comes down to letting dense components breathe without breaking page alignment. The GitHub calendar and category filter tabs wrap in `overflow-x-auto` containers on narrow screens, while on `768px` desktop screens the 53-week calendar fits cleanly inside the `718px` inner width without clipping.
+
+For accessibility, every interactive control uses semantic `<button>` or `<a>` elements with `aria-label`s, `aria-current="page"` on active navigation links, keyboard `Escape` handling for the mobile menu, and `motion-reduce` utilities across animations.
+
+## Optimizing Performance and SEO
+
+A few practical optimizations made a measurable difference:
+
+- **Hero video size:** I re-encoded the local `ocean.mp4` banner with `avconvert`, bringing it down from `6.8 MB` to `825 KB`, and added a `139 KB` `ocean-poster.jpg` frame so the banner paints immediately.
+- **Metadata & structured data:** I configured `metadataBase` for `https://dipeshdev.site`, canonical URLs, dynamic `opengraph-image.tsx`, `sitemap.xml`, `robots.txt`, `llms.txt`, and `Person` + `WebSite` JSON-LD.
+- **Blog SEO:** Published MDX articles automatically generate `BlogPosting` JSON-LD, dynamic Open Graph tags, RSS entries in `/rss.xml`, and sitemap URLs, while drafts stay excluded.
+
+## Challenges and Lessons Learned
+
+Not everything worked on the first try. Here are a few real issues I ran into while building and deploying this site:
+
+1. **The `www` redirect loop:** I added a `www` to apex `308` redirect in `vercel.json` while Vercel's domain dashboard was still set to redirect apex to `www`. That immediately caused `ERR_TOO_MANY_REDIRECTS` until I removed the duplicate rule in `vercel.json`.
+2. **React 19 and Next.js 16 strictness:** React 19's ESLint rules flagged synchronous `setState` inside `useEffect`, and Next.js 16 `cacheComponents` flagged `new Date()` in client prerendering and `node:fs` leaking into client bundles. Splitting `src/lib/blog-shared.ts` from `src/lib/blog.ts` and using `useSyncExternalStore` for client-only values solved both cleanly.
+3. **Resend sandbox spam filtering:** My contact form worked end-to-end with Resend and Zod, but emails sent from `onboarding@resend.dev` landed in Spam—a reminder that verifying a custom sending domain matters for real production delivery.
+
+## What's Next
+
+Now that the foundation, blog system, and design system are in place, the Projects section is intentionally waiting with an honest empty state. Next, I want to focus less on tweaking the portfolio itself and more on building and shipping real, useful tools for people—and documenting what I learn along the way right here.
