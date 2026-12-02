@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { InsightsTracker } from "@/components/hero/insights-tracker";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
@@ -149,6 +150,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </SoundProvider>
         </ThemeProvider>
         <Analytics />
+        <Suspense fallback={null}>
+          <InsightsTracker />
+        </Suspense>
       </body>
     </html>
   );
