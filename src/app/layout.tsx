@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
@@ -150,15 +149,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </SoundProvider>
         </ThemeProvider>
         <Analytics />
-        <Script
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id={
-            process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ??
-            "d2490055-28ad-4aac-b8d2-c1fd091362c2"
-          }
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
