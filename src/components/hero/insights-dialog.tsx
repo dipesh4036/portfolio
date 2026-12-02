@@ -32,6 +32,9 @@ export function InsightsDialog() {
           visitors: null,
           views: null,
           visits: null,
+          daily: [],
+          countries: [],
+          states: [],
           popularPages: [],
           error: "Failed to load site insights.",
         });
@@ -159,26 +162,32 @@ export function InsightsDialog() {
                   </p>
                 )}
 
-                {data.popularPages.length > 0 && (
-                  <div className="flex flex-col gap-2">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      Popular Pages
+                {[
+                  { title: "Countries", items: data.countries },
+                  { title: "States / Regions", items: data.states },
+                  { title: "Popular Pages", items: data.popularPages },
+                ]
+                  .filter((section) => section.items.length > 0)
+                  .map((section) => (
+                    <div key={section.title} className="flex flex-col gap-2">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {section.title}
+                      </div>
+                      <ul className="divide-y divide-dashed divide-border border border-border">
+                        {section.items.map((item) => (
+                          <li
+                            key={item.label}
+                            className="flex items-center justify-between px-3 py-2 font-mono text-[12px]"
+                          >
+                            <span className="truncate">{item.label}</span>
+                            <span className="text-muted-foreground">
+                              {item.count.toLocaleString()}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="divide-y divide-dashed divide-border border border-border">
-                      {data.popularPages.map((page) => (
-                        <li
-                          key={page.label}
-                          className="flex items-center justify-between px-3 py-2 font-mono text-[12px]"
-                        >
-                          <span className="truncate">{page.label}</span>
-                          <span className="text-muted-foreground">
-                            {page.count.toLocaleString()}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                  ))}
               </div>
             )}
           </div>

@@ -12,6 +12,7 @@ import {
   GitHubActivity,
   GitHubActivitySkeleton,
 } from "@/components/sections/github-activity";
+import { SiteInsights } from "@/components/sections/site-insights";
 import { ScrolledTooFar } from "@/components/sections/scrolled-too-far";
 import { QuoteSection } from "@/components/sections/quote-section";
 
@@ -35,6 +36,8 @@ export default function Home() {
       <Suspense fallback={<GitHubActivitySkeleton />}>
         <GitHubActivity />
       </Suspense>
+      <SectionSpacer />
+      <SiteInsights />
       <SectionSpacer />
       <ScrolledTooFar />
       <SectionSpacer size="sm" />
